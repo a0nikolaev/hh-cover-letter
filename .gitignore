@@ -1,0 +1,6 @@
+/resume.local.json
+/dist/
+/desktop-mockup/
+*.local.json
+.env
+.env.*

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сопроводительное письмо</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <h1>Сопроводительное письмо</h1>
+  <form>
+    <label for="resume">Ссылка на резюме HeadHunter</label>
+    <input id="resume" type="url" placeholder="https://hh.ru/resume/…" required>
+    <label for="token">Ключ локального сервера</label>
+    <input id="token" type="password" autocomplete="off" required>
+    <div class="actions">
+      <button id="add-desktop" class="add-button" type="button" aria-label="Добавить вакансию в desktop" title="Добавить вакансию в desktop">
+        <span class="plus-icon" aria-hidden="true"></span>
+      </button>
+      <button id="generate" type="submit">Составить письмо</button>
+      <button id="refresh" type="submit">Обновить резюме</button>
+    </div>
+  </form>
+  <p id="status" role="status"></p>
+  <section id="result" hidden>
+    <label id="draft-title" for="letter">Черновик</label>
+    <textarea id="letter" rows="9"></textarea>
+    <button id="copy" type="button">Скопировать</button>
+  </section>
+</body>
+</html>
+
+
+

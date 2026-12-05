@@ -1,0 +1,68 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Сопроводительное для HeadHunter" Width="1080" Height="790" MinWidth="730" MinHeight="530"
+ WindowStartupLocation="CenterScreen" Background="#F3F6F1" FontFamily="Segoe UI" FontSize="14" Foreground="#182B25">
+ <Window.Resources>
+  <Style TargetType="Button"><Setter Property="Margin" Value="0,4,8,4"/><Setter Property="Padding" Value="12,6"/><Setter Property="Cursor" Value="Hand"/></Style>
+  <Style TargetType="TextBox"><Setter Property="Padding" Value="7"/><Setter Property="Margin" Value="0,4"/></Style>
+  <Style TargetType="PasswordBox"><Setter Property="Padding" Value="7"/><Setter Property="Margin" Value="0,4"/></Style>
+ </Window.Resources>
+ <TabControl Margin="18">
+  <TabItem Header="Настройки">
+   <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="18" MaxWidth="990">
+     <Border Background="#16382D" CornerRadius="9" Padding="16">
+      <DockPanel>
+       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+        <Button Name="Start" Content="Запустить сервер"/><Button Name="Stop" Content="Остановить"/>
+       </StackPanel>
+       <StackPanel><TextBlock Name="ServerState" Text="Сервер остановлен" Foreground="White" FontSize="25" FontWeight="SemiBold"/><TextBlock Text="127.0.0.1:8932" Foreground="#D0E4D8"/></StackPanel>
+      </DockPanel>
+     </Border>
+     <GroupBox Header="Node.js" Margin="0,12,0,0" Padding="10">
+      <StackPanel><TextBlock Name="NodeState" Text="Выберите Node.js 24 или новее"/>
+       <DockPanel><Button Name="NodeBrowse" DockPanel.Dock="Right" Content="Выбрать node.exe"/><Button Name="NodeCheck" DockPanel.Dock="Right" Content="Проверить"/><TextBox Name="NodePath" AutomationProperties.Name="Путь к Node.js"/></DockPanel>
+      </StackPanel>
+     </GroupBox>
+     <GroupBox Header="Ollama" Margin="0,10,0,0" Padding="10">
+      <StackPanel><TextBlock Name="OllamaState" Text="Проверка подключения…"/>
+       <DockPanel><Button Name="OllamaStart" DockPanel.Dock="Right" Content="Запустить Ollama"/><Button Name="OllamaCheck" DockPanel.Dock="Right" Content="Обновить модели"/><Button Name="OllamaPull" DockPanel.Dock="Right" Content="Скачать модель"/><ComboBox Name="Model" IsEditable="True" Margin="0,5" AutomationProperties.Name="Модель Ollama"/></DockPanel>
+      </StackPanel>
+     </GroupBox>
+     <GroupBox Header="Резюме и подключение Firefox" Margin="0,10,0,0" Padding="10">
+      <StackPanel>
+       <TextBlock Text="Ссылка на резюме HeadHunter"/>
+       <DockPanel><Button Name="CopyResume" Content="Копировать" DockPanel.Dock="Right"/><TextBox Name="ResumeUrl" AutomationProperties.Name="Ссылка на резюме"/></DockPanel>
+       <WrapPanel><Button Name="ImportSnapshot" Content="Выбрать снимок JSON"/><Button Name="CheckResume" Content="Проверить резюме"/><Button Name="OpenExtension" Content="Папка расширения Firefox"/></WrapPanel>
+       <TextBlock Name="ResumeState" TextWrapping="Wrap"/>
+       <TextBlock Text="Ключ для Firefox" Margin="0,5,0,0"/>
+       <DockPanel><Button Name="CopyKey" Content="Копировать ключ" DockPanel.Dock="Right"/><PasswordBox Name="LocalKey" IsEnabled="False" AutomationProperties.Name="Ключ сервера"/></DockPanel>
+       <Expander Header="Настройки API HeadHunter" Margin="0,4">
+        <StackPanel><TextBlock Text="Контактный email для запросов к API"/><TextBox Name="Contact"/><TextBlock Text="OAuth-токен соискателя (при необходимости)"/><PasswordBox Name="HhToken"/></StackPanel>
+       </Expander>
+      </StackPanel>
+     </GroupBox>
+     <GroupBox Header="Журнал" Margin="0,10,0,0" Padding="8"><TextBox Name="Log" Height="90" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/></GroupBox>
+    </StackPanel>
+   </ScrollViewer>
+  </TabItem>
+  <TabItem Header="Пакетная генерация">
+   <Grid Margin="18">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="1*"/><ColumnDefinition Width="1.8*"/></Grid.ColumnDefinitions>
+    <StackPanel Margin="0,0,14,0">
+     <TextBlock Text="Ссылки на вакансии" FontSize="20" FontWeight="SemiBold"/>
+     <TextBlock Text="По одной ссылке на строку. Для всех писем используется резюме из настроек." TextWrapping="Wrap"/>
+     <TextBox Name="Links" AcceptsReturn="True" TextWrapping="Wrap" Height="180" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Ссылки на вакансии"/>
+     <Button Name="BatchStart" Content="Составить письма" HorizontalAlignment="Left"/>
+     <TextBlock Name="BatchState" TextWrapping="Wrap"/>
+    </StackPanel>
+    <Grid Grid.Column="1">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="2*"/><RowDefinition Height="Auto"/><RowDefinition Height="3*"/></Grid.RowDefinitions>
+     <TextBlock Text="Результаты" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,8"/>
+     <ListBox Name="Results" Grid.Row="1" DisplayMemberPath="Display" AutomationProperties.Name="Результаты генерации"/>
+     <WrapPanel Grid.Row="2"><Button Name="OpenVacancy" Content="Открыть вакансию"/><Button Name="CopyLetter" Content="Скопировать письмо"/></WrapPanel>
+     <TextBox Name="Letter" Grid.Row="3" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Текст письма"/>
+    </Grid>
+   </Grid>
+  </TabItem>
+ </TabControl>
+</Window>
